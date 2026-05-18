@@ -1,0 +1,79 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #121212;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Container retangular com o gradiente solicitado */
+.quadrado-central {
+    position: relative;
+    width: 500px; /* Um pouco mais largo para acomodar bem o texto e a imagem */
+    height: 320px; 
+    background: linear-gradient(45deg, #d41e31, #491f8f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    padding: 20px;
+}
+
+/* Configuração ajustada para a nova imagem */
+.imagem-capita {
+    height: 320px; /* Ocupa quase toda a altura do container */
+    width: auto;   /* Mantém a proporção original da foto */
+    object-fit: contain;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+    z-index: 2;
+}
+
+/* Bloco de texto na esquerda */
+.texto-container {
+    position: absolute;
+    left: 40px; 
+    width: 200px; 
+    color: #ffffff;
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    z-index: 1;
+}
+
+.texto-container h2 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.texto-container p {
+    font-family: 'Open Sans', sans-serif; /* Fonte limpa e legível */
+    font-weight: 400;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* ==============================================
+   EFEITO HOVER
+   ============================================== */
+
+/* A imagem aumenta e vai para a direita */
+.quadrado-central:hover .imagem-capita {
+    transform: scale(1.15) translate(110px, -21px);
+}
+
+/* O texto surge nitidamente na esquerda */
+.quadrado-central:hover .texto-container {
+    opacity: 1;
+    transform: translateX(0);
+}
